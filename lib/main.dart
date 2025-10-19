@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'Views/profile_page.dart';
+import 'Models/edit_profile_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,7 +32,11 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Flutter Demo Home Page'), 
+      routes: { //temporary routes to test profile page
+        '/profile': (context) => const ProfilePage(title: 'Profile Page'),
+        '/editProfile': (context) => const EditProfilePage(),
+      }
     );
   }
 }
@@ -108,6 +114,13 @@ class _MyHomePageState extends State<MyHomePage> {
             Text(
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 20), //temporary elevated button to test profile page
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, '/profile');
+              },
+              child: const Text('Go to Profile Page'),
             ),
           ],
         ),
