@@ -112,6 +112,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
               ],
             ),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(onPressed: _saveChanges,
+                icon: const Icon(Icons.save),
+                label: const Text("Save Changes"),
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  textStyle: const TextStyle(fontSize: 16))
+            )
           ],
         ),
       ),
