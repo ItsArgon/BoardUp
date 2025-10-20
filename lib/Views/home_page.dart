@@ -29,14 +29,7 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(height: 30),
 
-              // Navigation buttons
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pushNamed(context, '/authentication');
-                },
-                child: const Text('Go to Authentication Page'),
-              ),
-              const SizedBox(height: 10),
+
 
 
 
