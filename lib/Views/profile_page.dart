@@ -17,6 +17,11 @@ class _ProfilePageState extends State<ProfilePage> {
     _presenter = ProfilePagePresenter(onProfileUpdated: () => setState(() {}));
   }
 
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key, required this.title});
+
+  final String title;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
