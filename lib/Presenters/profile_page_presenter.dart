@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
- //Presenter for Profile Page
+
+//Presenter for Profile Page
 class ProfilePagePresenter {
   final void Function() onProfileUpdated;
 
@@ -18,10 +19,7 @@ class ProfilePagePresenter {
   List<String> get favoriteGames => List.unmodifiable(_favoriteGames);
 
   //Update methods
-  void updateProfile({
-    String? description,
-    List<String>? favoriteGames,
-  }) {
+  void updateProfile({String? description, List<String>? favoriteGames}) {
     if (description != null) _description = description;
     if (favoriteGames != null) _favoriteGames = favoriteGames;
     onProfileUpdated();
@@ -29,12 +27,10 @@ class ProfilePagePresenter {
 
   //Navigate to edit page
   Future<void> openEditProfile(BuildContext context) async {
-    final result = await Navigator.pushNamed(context, 
-    '/editProfile',
-      arguments: {
-        'description': _description,
-        'games': _favoriteGames,
-      },
+    final result = await Navigator.pushNamed(
+      context,
+      '/editProfile',
+      arguments: {'description': _description, 'games': _favoriteGames},
     );
 
     if (result != null && result is Map) {

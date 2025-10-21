@@ -17,8 +17,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.didChangeDependencies();
     final args =
         ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
-    _descriptionController =
-        TextEditingController(text: args['description'] ?? '');
+    _descriptionController = TextEditingController(
+      text: args['description'] ?? '',
+    );
     _games = List<String>.from(args['games'] ?? []);
     _gameController = TextEditingController();
   }
@@ -53,10 +54,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       appBar: AppBar(
         title: const Text('Edit Profile'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.check),
-            onPressed: _saveChanges,
-          ),
+          IconButton(icon: const Icon(Icons.check), onPressed: _saveChanges),
         ],
       ),
       body: Padding(
@@ -87,10 +85,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
               spacing: 8,
               runSpacing: 8,
               children: _games
-                  .map((game) => Chip(
-                        label: Text(game),
-                        onDeleted: () => setState(() => _games.remove(game)),
-                      ))
+                  .map(
+                    (game) => Chip(
+                      label: Text(game),
+                      onDeleted: () => setState(() => _games.remove(game)),
+                    ),
+                  )
                   .toList(),
             ),
             const SizedBox(height: 12),
@@ -106,20 +106,19 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                ElevatedButton(
-                  onPressed: _addGame,
-                  child: const Text("Add"),
-                ),
+                ElevatedButton(onPressed: _addGame, child: const Text("Add")),
               ],
             ),
             const SizedBox(height: 24),
-            ElevatedButton.icon(onPressed: _saveChanges,
-                icon: const Icon(Icons.save),
-                label: const Text("Save Changes"),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  textStyle: const TextStyle(fontSize: 16))
-            )
+            ElevatedButton.icon(
+              onPressed: _saveChanges,
+              icon: const Icon(Icons.save),
+              label: const Text("Save Changes"),
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                textStyle: const TextStyle(fontSize: 16),
+              ),
+            ),
           ],
         ),
       ),
