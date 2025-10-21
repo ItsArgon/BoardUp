@@ -12,9 +12,7 @@ class ReviewsPage extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(title),
       ),
-      body: const Center(
-        child: Text('This is the reviews page'),
-      ),
+      body: const Center(child: Text('This is the reviews page')),
     );
   }
 }

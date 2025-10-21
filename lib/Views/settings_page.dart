@@ -12,9 +12,7 @@ class SettingsPage extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(title),
       ),
-      body: const Center(
-        child: Text('This is the settings page'),
-      ),
+      body: const Center(child: Text('This is the settings page')),
     );
   }
 }

@@ -30,7 +30,8 @@ class MyApp extends StatelessWidget {
             const AuthPage(title: 'Authentication Page'),
         '/settings': (context) => const SettingsPage(title: 'Settings Page'),
         '/profile': (context) => const ProfilePage(title: 'Profile Page'),
-        '/editProfile': (context) => const EditProfilePage(title: 'Edit Profile Page'),
+        '/editProfile': (context) =>
+            const EditProfilePage(title: 'Edit Profile Page'),
         '/myGames': (context) => const GamesPage(title: 'My Games Page'),
         '/reviews': (context) => const ReviewsPage(title: 'Reviews Page'),
       },
