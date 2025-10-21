@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class EditProfilePage extends StatefulWidget {
-  const EditProfilePage({super.key});
+  const EditProfilePage({super.key, required String title});
 
   @override
   State<EditProfilePage> createState() => _EditProfilePageState();
