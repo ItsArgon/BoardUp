@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
+import '../Presenters/edit_profile_presenter.dart';
 
-class EditProfilePage extends StatefulWidget {
-  const EditProfilePage({super.key, required String title});
+class EditProfileView extends StatefulWidget {
+  final EditProfilePresenter presenter;
+
+  const EditProfileView({super.key, required this.presenter});
 
   @override
-  State<EditProfilePage> createState() => _EditProfilePageState();
+  State<EditProfileView> createState() => _EditProfileViewState();
 }
 
-class _EditProfilePageState extends State<EditProfilePage> {
+class _EditProfileViewState extends State<EditProfileView> {
   late TextEditingController _descriptionController;
   late TextEditingController _gameController;
-  late List<String> _games;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final args =
-        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
+  void initState() {
+    super.initState();
     _descriptionController = TextEditingController(
-      text: args['description'] ?? '',
+      text: widget.presenter.description,
     );
-    _games = List<String>.from(args['games'] ?? []);
     _gameController = TextEditingController();
   }
 
@@ -31,30 +30,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.dispose();
   }
 
-  void _addGame() {
-    final game = _gameController.text.trim();
-    if (game.isNotEmpty && !_games.contains(game)) {
-      setState(() {
-        _games.add(game);
-        _gameController.clear();
-      });
-    }
-  }
-
-  void _saveChanges() {
-    Navigator.pop(context, {
-      'description': _descriptionController.text.trim(),
-      'games': _games,
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
+    final presenter = widget.presenter;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Edit Profile'),
         actions: [
-          IconButton(icon: const Icon(Icons.check), onPressed: _saveChanges),
+          IconButton(
+            icon: const Icon(Icons.check),
+            onPressed: () => presenter.saveChanges(context),
+          ),
         ],
       ),
       body: Padding(
@@ -73,9 +60,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 border: OutlineInputBorder(),
                 hintText: "Write a short description...",
               ),
+              onChanged: presenter.updateDescription,
             ),
             const SizedBox(height: 24),
-
             const Text(
               "Favorite Games",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -84,11 +71,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: _games
+              children: presenter.favoriteGames
                   .map(
                     (game) => Chip(
                       label: Text(game),
-                      onDeleted: () => setState(() => _games.remove(game)),
+                      onDeleted: () {
+                        setState(() => presenter.removeGame(game));
+                      },
                     ),
                   )
                   .toList(),
@@ -106,12 +95,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                ElevatedButton(onPressed: _addGame, child: const Text("Add")),
+                ElevatedButton(
+                  onPressed: () {
+                    setState(() {
+                      presenter.addGame(_gameController.text);
+                      _gameController.clear();
+                    });
+                  },
+                  child: const Text("Add"),
+                ),
               ],
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: _saveChanges,
+              onPressed: () => presenter.saveChanges(context),
               icon: const Icon(Icons.save),
               label: const Text("Save Changes"),
               style: ElevatedButton.styleFrom(

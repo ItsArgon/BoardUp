@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'Models/user_profile_model.dart';
+import 'Presenters/edit_profile_presenter.dart';
+import 'Presenters/home_page_presenter.dart';
 import 'Views/home_page_view.dart';
 import 'Views/auth_page_view.dart';
 import 'Views/settings_page_view.dart';
@@ -21,17 +24,29 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Board Game Meet and Play',
       theme: ThemeData.dark(),
-      home: const HomePage(title: 'Home Page'),
+      home: HomePageView(presenter: HomePagePresenter()),
       routes: {
-        '/home': (context) => const HomePage(title: 'Home Page'),
+        '/home': (context) => HomePageView(presenter: HomePagePresenter()),
         '/authentication': (context) =>
-            const AuthPage(title: 'Authentication Page'),
-        '/settings': (context) => const SettingsPage(title: 'Settings Page'),
-        '/profile': (context) => const ProfilePage(title: 'Profile Page'),
-        '/edit_profile': (context) =>
-            const EditProfilePage(title: 'Edit Profile Page'),
-        '/my_games': (context) => const GamesPage(title: 'My Games Page'),
-        '/reviews': (context) => const ReviewsPage(title: 'Reviews Page'),
+            const AuthPageView(title: 'Authentication Page'),
+        '/settings': (context) =>
+            const SettingsPageView(title: 'Settings Page'),
+        '/profile': (context) => ProfilePageView(
+          title: 'Profile Page',
+        ), // ProfileView creates/fetches the user model
+        '/edit_profile': (context) {
+          // Pass the UserProfileModel via arguments
+          final args = ModalRoute.of(context)?.settings.arguments;
+          final userProfile = args is UserProfileModel ? args : null;
+          return EditProfileView(
+            presenter: EditProfilePresenter(
+              userProfile: userProfile ?? UserProfileModel(),
+              onUpdate: () {}, // view handles setState
+            ),
+          );
+        },
+        '/my_games': (context) => const GamesPageView(title: 'My Games Page'),
+        '/reviews': (context) => const ReviewsPageView(title: 'Reviews Page'),
       },
     );
   }

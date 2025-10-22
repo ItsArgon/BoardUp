@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class GamesPage extends StatelessWidget {
-  const GamesPage({super.key, required this.title});
+class GamesPageView extends StatelessWidget {
+  const GamesPageView({super.key, required this.title});
 
   final String title;
 

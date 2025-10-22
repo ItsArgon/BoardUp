@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.title});
+class SettingsPageView extends StatelessWidget {
+  const SettingsPageView({super.key, required this.title});
 
   final String title;
 

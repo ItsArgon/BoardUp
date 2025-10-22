@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class ReviewsPage extends StatelessWidget {
-  const ReviewsPage({super.key, required this.title});
+class ReviewsPageView extends StatelessWidget {
+  const ReviewsPageView({super.key, required this.title});
 
   final String title;
 

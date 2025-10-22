@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class AuthPage extends StatelessWidget {
-  const AuthPage({super.key, required this.title});
+class AuthPageView extends StatelessWidget {
+  const AuthPageView({super.key, required this.title});
 
   final String title;
 
