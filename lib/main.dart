@@ -9,7 +9,7 @@ import 'package:commit_crew_project/Views/auth_page.dart';
 const clientId = 'YOUR_CLIENT_ID';
 
 void main() async{
-  WidgetsFlutterBinding.ensureInitialized;
+  WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
