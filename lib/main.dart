@@ -40,7 +40,7 @@ class MyApp extends StatelessWidget {
           final userProfile = args is UserProfileModel ? args : null;
           return EditProfileView(
             presenter: EditProfilePresenter(
-              userProfile: userProfile ?? UserProfileModel(),
+              userProfile: userProfile ?? UserProfileModel(username: '', description: '', profileImagePath: '', favoriteGames: [], favoriteGameGenres: []),
               onUpdate: () {}, // view handles setState
             ),
           );

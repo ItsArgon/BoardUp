@@ -69,7 +69,6 @@ class _ProfilePageState extends State<ProfilePageView> {
             ),
             const SizedBox(height: 8),
             Container(
-              width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
@@ -100,6 +99,21 @@ class _ProfilePageState extends State<ProfilePageView> {
                         .toList(),
                   )
                 : const Text("No favorite games added yet."),
+
+            const SizedBox(height: 24),
+            //Favorite Game Genres
+            const Text("Favorite Genres",
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
+            const SizedBox(height: 8),
+            _presenter.favoriteGameGenres.isNotEmpty
+                ? Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: _presenter.favoriteGameGenres
+                  .map((genre) => Chip(label: Text(genre)))
+                  .toList(),
+              )
+                : const Text("No favorite genres added yet."), 
           ],
         ),
       ),
