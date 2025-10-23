@@ -1,119 +1,104 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
-import '../Presenters/profile_page_presenter.dart';
+import '../Models/user_profile_model.dart';
+import '../Presenters/edit_profile_presenter.dart';
+import 'edit_profile_view.dart';
 
 class ProfilePageView extends StatefulWidget {
   const ProfilePageView({super.key, required String title});
 
   @override
-  State<ProfilePageView> createState() => _ProfilePageState();
+  State<ProfilePageView> createState() => _ProfilePageViewState();
 }
 
-class _ProfilePageState extends State<ProfilePageView> {
-  late ProfilePagePresenter _presenter;
+class _ProfilePageViewState extends State<ProfilePageView> {
+  late UserProfileModel _userProfile;
+  late EditProfilePresenter _presenter;
 
   @override
   void initState() {
     super.initState();
-    _presenter = ProfilePagePresenter(onProfileUpdated: () => setState(() {}));
+
+    _userProfile = UserProfileModel(
+      username: "",
+      description: "",
+      profileImagePath: "",
+      favoriteGames: [""],
+      favoriteGameGenres: [""],
+    );
+
+    _presenter = EditProfilePresenter(
+      userProfile: _userProfile,
+      onUpdate: () => setState(() {}), //keep view in sync
+    );
+  }
+
+  void _openEditor() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => EditProfileView(presenter: _presenter),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: const Text("Profile"),
         actions: [
           IconButton(
             icon: const Icon(Icons.edit),
-            onPressed: () => _presenter.openEditProfile(context),
+            onPressed: _openEditor,
           ),
         ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: ListView(
           children: [
-            // Profile header
-            Row(
-              children: [
-                const CircleAvatar(
-                  radius: 40,
-                  backgroundImage: AssetImage('images/board_game.png'),
-                ),
-                const SizedBox(width: 16),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _presenter.name,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      _presenter.email,
-                      style: const TextStyle(color: Colors.grey),
-                    ),
-                  ],
-                ),
-              ],
+            Center(
+              child: CircleAvatar(
+                radius: 50,
+                backgroundImage: _userProfile.profileImagePath.isNotEmpty
+                    ? FileImage(File(_userProfile.profileImagePath))
+                    : const AssetImage('images/default_avatar.png')
+                        as ImageProvider,
+              ),
             ),
-            const SizedBox(height: 24),
-
-            // Description
-            const Text(
-              "Description",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            const SizedBox(height: 16),
+            Center(
+              child: Text(
+                _userProfile.username,
+                style:
+                    const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
             ),
             const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: Colors.grey.shade100,
-              ),
-              child: Text(
-                _presenter.description.isNotEmpty
-                    ? _presenter.description
-                    : "No description provided.",
-                style: const TextStyle(fontSize: 14),
-              ),
-            ),
-
+            Center(child: Text(_userProfile.description)),
             const SizedBox(height: 24),
 
-            // Favorite games
             const Text(
               "Favorite Games",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 8),
-            _presenter.favoriteGames.isNotEmpty
-                ? Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _presenter.favoriteGames
-                        .map((game) => Chip(label: Text(game)))
-                        .toList(),
-                  )
-                : const Text("No favorite games added yet."),
-
-            const SizedBox(height: 24),
-            //Favorite Game Genres
-            const Text("Favorite Genres",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
-            const SizedBox(height: 8),
-            _presenter.favoriteGameGenres.isNotEmpty
-                ? Wrap(
+            Wrap(
               spacing: 8,
-              runSpacing: 8,
-              children: _presenter.favoriteGameGenres
-                  .map((genre) => Chip(label: Text(genre)))
-                  .toList(),
-              )
-                : const Text("No favorite genres added yet."), 
+              children:
+                  _userProfile.favoriteGames.map((g) => Chip(label: Text(g))).toList(),
+            ),
+            const SizedBox(height: 24),
+
+            const Text(
+              "Favorite Genres",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            Wrap(
+              spacing: 8,
+              children:
+                  _userProfile.favoriteGameGenres.map((g) => Chip(label: Text(g))).toList(),
+            ),
           ],
         ),
       ),

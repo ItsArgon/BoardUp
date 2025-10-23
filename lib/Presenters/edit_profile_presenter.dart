@@ -66,12 +66,6 @@ class EditProfilePresenter {
 
   //Save changes and return result to previous page
   void saveChanges(BuildContext context) {
-    Navigator.pop(context, {
-      'username': _userProfile.username,
-      'description': _userProfile.description,
-      'games': _userProfile.favoriteGames,
-      'genres': _userProfile.favoriteGameGenres,
-      'profileImage': _userProfile.profileImagePath,
-    });
+    Navigator.pop(context);
   }
 }

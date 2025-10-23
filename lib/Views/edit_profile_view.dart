@@ -37,7 +37,7 @@ class _EditProfileViewState extends State<EditProfileView> {
   }
 
   @override
-   Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     final presenter = widget.presenter;
 
     return Scaffold(
@@ -62,14 +62,15 @@ class _EditProfileViewState extends State<EditProfileView> {
                   radius: 50,
                   backgroundImage: presenter.profileImagePath.isNotEmpty
                       ? FileImage(File(presenter.profileImagePath))
-                      : const AssetImage('assets/default_avatar.png')
+                      : const AssetImage('images/default_avatar.png')
                           as ImageProvider,
                   child: Align(
                     alignment: Alignment.bottomRight,
                     child: CircleAvatar(
                       backgroundColor: Colors.blueAccent,
                       radius: 16,
-                      child: const Icon(Icons.camera_alt, size: 18, color: Colors.white),
+                      child: const Icon(Icons.camera_alt,
+                          size: 18, color: Colors.white),
                     ),
                   ),
                 ),

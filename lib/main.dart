@@ -31,9 +31,7 @@ class MyApp extends StatelessWidget {
             const AuthPageView(title: 'Authentication Page'),
         '/settings': (context) =>
             const SettingsPageView(title: 'Settings Page'),
-        '/profile': (context) => ProfilePageView(
-          title: 'Profile Page',
-        ), // ProfileView creates/fetches the user model
+        '/profile': (context) => ProfilePageView(title: 'Profile Page'), // ProfileView creates/fetches the user model
         '/edit_profile': (context) {
           // Pass the UserProfileModel via arguments
           final args = ModalRoute.of(context)?.settings.arguments;
