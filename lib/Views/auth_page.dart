@@ -1,3 +1,4 @@
+
 import 'package:commit_crew_project/Views/home_page.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide EmailAuthProvider;
 import 'package:firebase_ui_auth/firebase_ui_auth.dart' ;                 
@@ -66,3 +67,4 @@ typedef HeaderBuilder = Widget Function(
   BoxConstraints constraints, 
   double shrinkOffset, 
 );
+

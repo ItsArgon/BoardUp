@@ -30,9 +30,45 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 30),
 
 
+              // Navigation buttons
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/authentication');
+                },
+                child: const Text('Go to Authentication Page'),
+              ),
+              const SizedBox(height: 10),
 
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/settings');
+                },
+                child: const Text('Go to Settings Page'),
+              ),
+              const SizedBox(height: 10),
 
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/profile');
+                },
+                child: const Text('Go to Profile Page'),
+              ),
+              const SizedBox(height: 10),
 
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/myGames');
+                },
+                child: const Text('Go to My Games Page'),
+              ),
+              const SizedBox(height: 10),
+
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, '/reviews');
+                },
+                child: const Text('Go to Reviews Page'),
+              ),
             ],
           ),
         ),
@@ -40,3 +76,4 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
