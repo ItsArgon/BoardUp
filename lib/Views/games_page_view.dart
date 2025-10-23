@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class ReviewsPage extends StatelessWidget {
-  const ReviewsPage({super.key, required this.title});
+class GamesPageView extends StatelessWidget {
+  const GamesPageView({super.key, required this.title});
 
   final String title;
 
@@ -12,7 +12,7 @@ class ReviewsPage extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(title),
       ),
-      body: const Center(child: Text('This is the reviews page')),
+      body: const Center(child: Text('This is the games page')),
     );
   }
 }
