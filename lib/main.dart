@@ -10,8 +10,14 @@ import 'Views/profile_page_view.dart';
 import 'Views/games_page_view.dart';
 import 'Views/reviews_page_view.dart';
 import 'Views/edit_profile_view.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized(); //Ensure firebase is initialized
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 
@@ -31,15 +37,15 @@ class MyApp extends StatelessWidget {
             const AuthPageView(title: 'Authentication Page'),
         '/settings': (context) =>
             const SettingsPageView(title: 'Settings Page'),
-        '/profile': (context) => ProfilePageView(title: 'Profile Page'), // ProfileView creates/fetches the user model
+        '/profile': (context) => ProfilePageView(title: 'Profile Page'), //ProfileView creates/fetches the user model
         '/edit_profile': (context) {
-          // Pass the UserProfileModel via arguments
+          //Pass the UserProfileModel via arguments
           final args = ModalRoute.of(context)?.settings.arguments;
           final userProfile = args is UserProfileModel ? args : null;
           return EditProfileView(
             presenter: EditProfilePresenter(
               userProfile: userProfile ?? UserProfileModel(username: '', description: '', profileImagePath: '', favoriteGames: [], favoriteGameGenres: []),
-              onUpdate: () {}, // view handles setState
+              onUpdate: () {}, //view handles setState
             ),
           );
         },

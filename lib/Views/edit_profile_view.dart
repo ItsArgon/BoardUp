@@ -54,7 +54,7 @@ class _EditProfileViewState extends State<EditProfileView> {
         padding: const EdgeInsets.all(16.0),
         child: ListView(
           children: [
-            // --- Profile Image ---
+            //Profile Image
             Center(
               child: GestureDetector(
                 onTap: () => presenter.pickProfileImage(context),
@@ -78,7 +78,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             ),
             const SizedBox(height: 16),
 
-            // --- Username ---
+            //Username
             const Text(
               "Username",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -94,7 +94,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             ),
             const SizedBox(height: 24),
 
-            // --- Description ---
+            //Description
             const Text(
               "Description",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -111,7 +111,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             ),
             const SizedBox(height: 24),
 
-            // --- Favorite Games ---
+            //Favorite Games
             const Text(
               "Favorite Games",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -155,7 +155,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             ),
             const SizedBox(height: 24),
 
-            // --- Favorite Genres ---
+            //Favorite Genres
             const Text(
               "Favorite Genres",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -200,7 +200,7 @@ class _EditProfileViewState extends State<EditProfileView> {
 
             const SizedBox(height: 32),
 
-            // --- Save Button ---
+            //Save Button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
