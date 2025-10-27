@@ -39,7 +39,6 @@ class _EditProfileViewState extends State<EditProfileView> {
   @override
   Widget build(BuildContext context) {
     final presenter = widget.presenter;
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Edit Profile'),
@@ -77,7 +76,6 @@ class _EditProfileViewState extends State<EditProfileView> {
               ),
             ),
             const SizedBox(height: 16),
-
             //Username
             const Text(
               "Username",
@@ -93,7 +91,6 @@ class _EditProfileViewState extends State<EditProfileView> {
               onChanged: presenter.updateUsername,
             ),
             const SizedBox(height: 24),
-
             //Description
             const Text(
               "Description",
@@ -110,7 +107,6 @@ class _EditProfileViewState extends State<EditProfileView> {
               onChanged: presenter.updateDescription,
             ),
             const SizedBox(height: 24),
-
             //Favorite Games
             const Text(
               "Favorite Games",
@@ -154,7 +150,6 @@ class _EditProfileViewState extends State<EditProfileView> {
               ],
             ),
             const SizedBox(height: 24),
-
             //Favorite Genres
             const Text(
               "Favorite Genres",
@@ -197,9 +192,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                 ),
               ],
             ),
-
             const SizedBox(height: 32),
-
             //Save Button
             SizedBox(
               width: double.infinity,

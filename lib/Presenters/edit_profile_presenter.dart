@@ -2,26 +2,26 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../Models/user_profile_model.dart';
-import '../Models/firebase_repository.dart';
+import '../profile_page_repository.dart';
 
 class EditProfilePresenter {
   final UserProfileModel _userProfile;
   final VoidCallback onUpdate;
-  final FirebaseRepository _repository = FirebaseRepository();
+  final FirebaseProfilePageRepository _repository;
 
   EditProfilePresenter({
     required UserProfileModel userProfile,
     required this.onUpdate,
-  }) : _userProfile = userProfile;
+    required FirebaseProfilePageRepository repository,
+  })  : _userProfile = userProfile,
+        _repository = repository;
 
-  //Getters
   String get username => _userProfile.username;
   String get description => _userProfile.description;
   String get profileImagePath => _userProfile.profileImagePath;
   List<String> get favoriteGames => _userProfile.favoriteGames;
   List<String> get favoriteGenres => _userProfile.favoriteGameGenres;
 
-  //Update Methods
   void updateUsername(String newUsername) {
     _userProfile.username = newUsername.trim();
     onUpdate();
@@ -47,8 +47,7 @@ class EditProfilePresenter {
 
   void addGenre(String genre) {
     final trimmed = genre.trim();
-    if (trimmed.isNotEmpty &&
-        !_userProfile.favoriteGameGenres.contains(trimmed)) {
+    if (trimmed.isNotEmpty && !_userProfile.favoriteGameGenres.contains(trimmed)) {
       _userProfile.favoriteGameGenres.add(trimmed);
       onUpdate();
     }
@@ -68,10 +67,8 @@ class EditProfilePresenter {
     }
   }
 
-  //Save changes locally and to Firebase
   Future<void> saveChanges(BuildContext context) async {
     try {
-      //If profile image is local, upload to Firebase Storage
       if (_userProfile.profileImagePath.isNotEmpty &&
           !_userProfile.profileImagePath.startsWith('https://')) {
         final url = await _repository.uploadProfileImage(
@@ -80,14 +77,16 @@ class EditProfilePresenter {
         _userProfile.profileImagePath = url;
       }
 
-      //Save profile to Firestore
       await _repository.setUserProfile(_userProfile);
 
-      //Go back
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Profile saved successfully.")),
+      );
+
       Navigator.pop(context);
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Failed to save changes: $e")),
+        SnackBar(content: Text("Failed to save profile: $e")),
       );
     }
   }

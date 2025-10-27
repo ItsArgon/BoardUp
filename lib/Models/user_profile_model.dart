@@ -1,4 +1,5 @@
 class UserProfileModel {
+  String userId;
   String username;
   String description;
   String profileImagePath;
@@ -6,6 +7,7 @@ class UserProfileModel {
   List<String> favoriteGameGenres;
 
   UserProfileModel({
+    required this.userId,
     required this.username,
     required this.description,
     required this.profileImagePath,
@@ -23,15 +25,16 @@ class UserProfileModel {
     };
   }
 
-  factory UserProfileModel.fromMap(Map<String, dynamic> map) {
+  factory UserProfileModel.fromFirestore(Map<String, dynamic> data, String userId) {
     return UserProfileModel(
-      username: map['username'] ?? '',
-      description: map['description'] ?? '',
-      profileImagePath: map['profileImagePath'] ?? '',
+      userId: userId,
+      username: data['username'] ?? '',
+      description: data['description'] ?? '',
+      profileImagePath: data['profileImagePath'] ?? '',
       favoriteGames:
-          List<String>.from(map['favoriteGames'] ?? const <String>[]),
+        List<String>.from(data['favoriteGames'] ?? const <String>[]),
       favoriteGameGenres:
-          List<String>.from(map['favoriteGameGenres'] ?? const <String>[]),
+        List<String>.from(data['favoriteGameGenres'] ?? const <String>[]),
     );
   }
 }

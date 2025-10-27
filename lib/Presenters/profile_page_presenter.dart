@@ -1,14 +1,14 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import '../Models/firebase_repository.dart';
 import '../Models/user_profile_model.dart';
+import '../profile_page_repository.dart';
 
 class ProfilePagePresenter {
   final void Function() onProfileUpdated;
-  final FirebaseRepository _repository = FirebaseRepository();
+  final FirebaseProfilePageRepository repository;
 
-  //Always initialized to a valid placeholder
   UserProfileModel _profile = UserProfileModel(
+    userId: "test_user",
     username: "Loading...",
     description: "Fetching profile data...",
     profileImagePath: "",
@@ -18,36 +18,28 @@ class ProfilePagePresenter {
 
   bool _usingTestProfile = false;
 
-  ProfilePagePresenter({required this.onProfileUpdated});
+  ProfilePagePresenter({
+    required this.onProfileUpdated,
+    required this.repository,
+  });
 
-  //Getters
   String get name => _profile.username;
-  String get email =>
-      _usingTestProfile ? "guest@example.com" : _repository.userId;
+  String get email => _usingTestProfile ? "guest@example.com" : repository.userId;
   String get description => _profile.description;
   List<String> get favoriteGames => _profile.favoriteGames;
   List<String> get favoriteGameGenres => _profile.favoriteGameGenres;
   String? get profileImagePath => _profile.profileImagePath;
-  bool get hasProfile => _profile.username != "Loading...";
 
-  //Load profile (with safe fallback)
   Future<void> loadUserProfile() async {
     try {
-      UserProfileModel? loadedProfile;
-
-      //Try Firebase first
-      try {
-        loadedProfile = await _repository.getUserProfile();
-      } catch (e) {
-        debugPrint("Firebase not available: $e");
-      }
+      final loadedProfile = await repository.getUserProfile();
 
       if (loadedProfile == null) {
         _usingTestProfile = true;
         _profile = UserProfileModel(
+          userId: "",
           username: "Guest User",
-          description:
-              "This is a local test profile. Log in to load your actual data.",
+          description: "This is a local test profile. Log in to load your actual data.",
           profileImagePath: "",
           favoriteGames: ["Catan", "Chess", "Monopoly"],
           favoriteGameGenres: ["Strategy", "Casual"],
@@ -55,11 +47,10 @@ class ProfilePagePresenter {
       } else {
         _profile = loadedProfile;
       }
-
-      onProfileUpdated();
     } catch (e) {
       debugPrint("Error loading profile: $e");
       _profile = UserProfileModel(
+        userId: "error_user",
         username: "Guest User",
         description: "Profile unavailable.",
         profileImagePath: "",
@@ -67,11 +58,11 @@ class ProfilePagePresenter {
         favoriteGameGenres: [],
       );
       _usingTestProfile = true;
-      onProfileUpdated();
     }
+
+    onProfileUpdated();
   }
 
-  //Update profile
   Future<void> updateProfile({
     String? description,
     List<String>? favoriteGames,
@@ -80,24 +71,20 @@ class ProfilePagePresenter {
   }) async {
     if (description != null) _profile.description = description;
     if (favoriteGames != null) _profile.favoriteGames = favoriteGames;
-    if (favoriteGameGenres != null) {
-      _profile.favoriteGameGenres = favoriteGameGenres;
-    }
+    if (favoriteGameGenres != null) _profile.favoriteGameGenres = favoriteGameGenres;
 
     if (profileImage != null) {
       try {
-        final downloadUrl = await _repository.uploadProfileImage(profileImage);
-        _profile.profileImagePath = downloadUrl;
+        final url = await repository.uploadProfileImage(profileImage);
+        _profile.profileImagePath = url;
       } catch (e) {
-        debugPrint("Skipping image upload: $e");
-        _profile.profileImagePath = profileImage.path;
+        debugPrint("Image upload failed: $e");
       }
     }
 
-    //Save only if logged in
     if (!_usingTestProfile) {
       try {
-        await _repository.setUserProfile(_profile);
+        await repository.setUserProfile(_profile);
       } catch (e) {
         debugPrint("Failed to save profile: $e");
       }
@@ -106,7 +93,6 @@ class ProfilePagePresenter {
     onProfileUpdated();
   }
 
-  //Navigate to edit profile
   Future<void> openEditProfile(BuildContext context) async {
     final result = await Navigator.pushNamed(
       context,
