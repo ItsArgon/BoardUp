@@ -10,7 +10,7 @@ import 'package:commit_crew_project/Views/home_page.dart';
 
 
 class Auth_Page extends StatelessWidget{
-  const Auth_Page({super.key, required this.clientId});
+  const Auth_Page({super.key, required this.clientId, required String title});
 
   final String clientId; 
 
