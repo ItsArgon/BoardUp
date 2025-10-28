@@ -1,5 +1,8 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-
+import 'firebase_options.dart'; 
+//Import all the views here
+import 'Views/auth_page_view.dart';
 import 'Models/user_profile_model.dart';
 import 'profile_page_repository.dart';
 import 'Presenters/edit_profile_presenter.dart';
@@ -14,11 +17,12 @@ import 'Views/edit_profile_view.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized(); //Ensure firebase is initialized
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+const clientId = 'YOUR_CLIENT_ID';
+
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(const MyApp());
 }
 
@@ -28,6 +32,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+
       debugShowCheckedModeBanner: false,
       title: 'Board Game Meet and Play',
       theme: ThemeData.dark(),
@@ -35,7 +40,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/home': (context) => HomePageView(presenter: HomePagePresenter()),
         '/authentication': (context) =>
-            const AuthPageView(title: 'Authentication Page'),
+            const AuthPageView(clientId: clientId,),
         '/settings': (context) =>
             const SettingsPageView(title: 'Settings Page'),
         '/profile': (context) => 
