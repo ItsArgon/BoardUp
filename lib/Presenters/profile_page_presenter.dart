@@ -133,12 +133,7 @@ class ProfilePagePresenter {
     final result = await Navigator.pushNamed(
       context,
       '/edit_profile',
-      arguments: {
-        'description': _profile.description,
-        'games': _profile.favoriteGames,
-        'genres': _profile.favoriteGameGenres,
-        'profileImagePath': _profile.profileImagePath,
-      },
+      arguments: _profile, //Pass entire profile not individual components
     );
 
     if (result != null && result is Map) {

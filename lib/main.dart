@@ -46,20 +46,11 @@ class MyApp extends StatelessWidget {
         '/profile': (context) => 
             ProfilePageView(title: 'Profile Page'), //ProfileView creates/fetches the user model
         '/edit_profile': (context) {
-          final args =
-              ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
-          final userProfile = UserProfileModel(
-            userId: args?['userId'] ?? 'guest_user',
-            username: args?['username'] ?? 'Guest User',
-            description: args?['description'] ?? '',
-            profileImagePath: args?['profileImagePath'] ?? '',
-            favoriteGames: List<String>.from(args?['games'] ?? const []),
-            favoriteGameGenres: List<String>.from(args?['genres'] ?? const []),
-          );
+          final profile = ModalRoute.of(context)!.settings.arguments as UserProfileModel;
           return EditProfileView(
             presenter: EditProfilePresenter(
-              userProfile: userProfile,
-              onUpdate: () {},
+              userProfile: profile,
+              onUpdate: () => {}, //optional callback
               repository: FirebaseProfilePageRepository(),
             ),
           );
