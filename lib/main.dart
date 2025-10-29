@@ -1,21 +1,17 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart'; 
-//Import all the views here
 import 'Views/auth_page_view.dart';
 import 'Models/user_profile_model.dart';
 import 'profile_page_repository.dart';
 import 'Presenters/edit_profile_presenter.dart';
 import 'Presenters/home_page_presenter.dart';
 import 'Views/home_page_view.dart';
-import 'Views/auth_page_view.dart';
 import 'Views/settings_page_view.dart';
 import 'Views/profile_page_view.dart';
 import 'Views/games_page_view.dart';
 import 'Views/reviews_page_view.dart';
 import 'Views/edit_profile_view.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart';
 
 const clientId = 'YOUR_CLIENT_ID';
 

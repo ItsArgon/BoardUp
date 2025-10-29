@@ -150,7 +150,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               ],
             ),
             const SizedBox(height: 24),
-            //Favorite Genres
+            // Favorite Genres
             const Text(
               "Favorite Genres",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -159,38 +159,18 @@ class _EditProfileViewState extends State<EditProfileView> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: presenter.favoriteGenres
-                  .map((genre) => Chip(
-                        label: Text(genre),
-                        onDeleted: () {
-                          setState(() => presenter.removeGenre(genre));
-                        },
-                      ))
-                  .toList(),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _genreController,
-                    decoration: const InputDecoration(
-                      hintText: "Add a new genre...",
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                ElevatedButton(
-                  onPressed: () {
-                    setState(() {
-                      presenter.addGenre(_genreController.text);
-                      _genreController.clear();
-                    });
+              children: EditProfilePresenter.availableGenres.map((genre) {
+                final isSelected = presenter.isGenreSelected(genre);
+                return FilterChip(
+                  label: Text(genre),
+                  selected: isSelected,
+                  onSelected: (_) {
+                    setState(() => presenter.toggleGenre(genre));
                   },
-                  child: const Text("Add"),
-                ),
-              ],
+                  selectedColor: Colors.blueAccent.shade100,
+                  checkmarkColor: Colors.white,
+                );
+              }).toList(),
             ),
             const SizedBox(height: 32),
             //Save Button

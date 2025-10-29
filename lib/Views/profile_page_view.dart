@@ -18,8 +18,9 @@ class _ProfilePageViewState extends State<ProfilePageView> {
   @override
   void initState() {
     super.initState();
-    _presenter = ProfilePagePresenter(onProfileUpdated: () => setState((){}),
-        repository: FirebaseProfilePageRepository(),
+    _presenter = ProfilePagePresenter(
+      onProfileUpdated: () => setState(() {}),
+      repository: FirebaseProfilePageRepository(),
     );
     _initializeProfile();
   }
@@ -46,7 +47,7 @@ class _ProfilePageViewState extends State<ProfilePageView> {
             icon: const Icon(Icons.edit),
             onPressed: () async {
               await _presenter.openEditProfile(context);
-              await _initializeProfile(); //refresh after edit
+              await _initializeProfile(); //Refresh after edit
             },
           ),
         ],
@@ -60,7 +61,6 @@ class _ProfilePageViewState extends State<ProfilePageView> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 500),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   //Profile Image
@@ -107,12 +107,21 @@ class _ProfilePageViewState extends State<ProfilePageView> {
                   const SizedBox(height: 32),
 
                   //Favorite Games
-                  _buildSection("Favorite Games", _presenter.favoriteGames),
+                  _buildChipSection(
+                    context,
+                    title: "Favorite Games",
+                    items: _presenter.favoriteGames,
+                    emptyText: "No games added yet.",
+                  ),
                   const SizedBox(height: 32),
 
-                  //Favorite Genres
-                  _buildSection(
-                      "Favorite Genres", _presenter.favoriteGameGenres),
+                  //Favorite Genres (Toggle-based board game genres)
+                  _buildChipSection(
+                    context,
+                    title: "Favorite Board Game Genres",
+                    items: _presenter.favoriteGameGenres,
+                    emptyText: "No genres selected yet.",
+                  ),
                 ],
               ),
             ),
@@ -122,27 +131,60 @@ class _ProfilePageViewState extends State<ProfilePageView> {
     );
   }
 
-  Widget _buildSection(String title, List<String> items) {
-    return Align(
-      alignment: Alignment.center,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(title,
-              style:
-                  const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          items.isEmpty
-              ? const Text("No items added yet.",
-                  style: TextStyle(color: Colors.grey))
-              : Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: items.map((e) => Chip(label: Text(e))).toList(),
-                ),
-        ],
-      ),
+  //Builds a section with wrapped chips that adjust to screen width
+  Widget _buildChipSection(
+    BuildContext context, {
+    required String title,
+    required List<String> items,
+    required String emptyText,
+  }) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    final chipBackground = theme.brightness == Brightness.dark
+        ? colorScheme.primaryContainer.withOpacity(0.3)
+        : colorScheme.primaryContainer;
+    final chipTextColor = colorScheme.onPrimaryContainer;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          title,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 8),
+        items.isEmpty
+            ? Text(emptyText,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurface.withOpacity(0.6)))
+            : Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: items
+                    .map(
+                      (item) => Chip(
+                        label: Text(
+                          item,
+                          style: TextStyle(
+                            color: chipTextColor,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        backgroundColor: chipBackground,
+                        side: BorderSide(
+                          color: colorScheme.secondary.withOpacity(0.6),
+                        ),
+                        labelPadding:
+                            const EdgeInsets.symmetric(horizontal: 8),
+                      ),
+                    )
+                    .toList(),
+              ),
+      ],
     );
   }
 }

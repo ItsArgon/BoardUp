@@ -16,12 +16,51 @@ class EditProfilePresenter {
   })  : _userProfile = userProfile,
         _repository = repository;
 
+  //List of board game genres for toggling
+  static const List<String> availableGenres = [
+    "Abstract",
+    "Adventure",
+    "Area Control",
+    "Card Game",
+    "Cooperative",
+    "Deck-Building",
+    "Dice Game",
+    "Economic",
+    "Engine-Building",
+    "Family",
+    "Legacy",
+    "Party",
+    "Puzzle",
+    "Social Deduction",
+    "Strategy",
+    "Thematic",
+    "Tile Placement",
+    "Trivia",
+    "War",
+    "Worker Placement",
+  ];
+
+  //Getters
   String get username => _userProfile.username;
   String get description => _userProfile.description;
   String get profileImagePath => _userProfile.profileImagePath;
   List<String> get favoriteGames => _userProfile.favoriteGames;
   List<String> get favoriteGenres => _userProfile.favoriteGameGenres;
 
+  //Genre selection logic
+  bool isGenreSelected(String genre) =>
+      _userProfile.favoriteGameGenres.contains(genre);
+
+  void toggleGenre(String genre) {
+    if (isGenreSelected(genre)) {
+      _userProfile.favoriteGameGenres.remove(genre);
+    } else {
+      _userProfile.favoriteGameGenres.add(genre);
+    }
+    onUpdate();
+  }
+
+  //Profile field updates
   void updateUsername(String newUsername) {
     _userProfile.username = newUsername.trim();
     onUpdate();
@@ -32,6 +71,7 @@ class EditProfilePresenter {
     onUpdate();
   }
 
+  //Favorite games
   void addGame(String game) {
     final trimmed = game.trim();
     if (trimmed.isNotEmpty && !_userProfile.favoriteGames.contains(trimmed)) {
@@ -45,19 +85,7 @@ class EditProfilePresenter {
     onUpdate();
   }
 
-  void addGenre(String genre) {
-    final trimmed = genre.trim();
-    if (trimmed.isNotEmpty && !_userProfile.favoriteGameGenres.contains(trimmed)) {
-      _userProfile.favoriteGameGenres.add(trimmed);
-      onUpdate();
-    }
-  }
-
-  void removeGenre(String genre) {
-    _userProfile.favoriteGameGenres.remove(genre);
-    onUpdate();
-  }
-
+  //Image picker
   Future<void> pickProfileImage(BuildContext context) async {
     final picker = ImagePicker();
     final picked = await picker.pickImage(source: ImageSource.gallery);
@@ -67,8 +95,10 @@ class EditProfilePresenter {
     }
   }
 
+  //Save changes to Firebase
   Future<void> saveChanges(BuildContext context) async {
     try {
+      //Upload image if it's a local file path
       if (_userProfile.profileImagePath.isNotEmpty &&
           !_userProfile.profileImagePath.startsWith('https://')) {
         final url = await _repository.uploadProfileImage(
@@ -77,6 +107,7 @@ class EditProfilePresenter {
         _userProfile.profileImagePath = url;
       }
 
+      //Save profile to Firestore
       await _repository.setUserProfile(_userProfile);
 
       ScaffoldMessenger.of(context).showSnackBar(
