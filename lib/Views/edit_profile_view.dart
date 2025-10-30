@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import '../Presenters/edit_profile_presenter.dart';
 
@@ -56,20 +55,18 @@ class _EditProfileViewState extends State<EditProfileView> {
             //Profile Image
             Center(
               child: GestureDetector(
-                onTap: () => presenter.pickProfileImage(context),
+                onTap: () => presenter.chooseProfileAvatar(context),
                 child: CircleAvatar(
                   radius: 50,
                   backgroundImage: presenter.profileImagePath.isNotEmpty
-                      ? FileImage(File(presenter.profileImagePath))
-                      : const AssetImage('images/default_avatar.png')
-                          as ImageProvider,
+                  ? AssetImage(presenter.profileImagePath) 
+                  : const AssetImage('assets/images/default_avatar.png'),
                   child: Align(
                     alignment: Alignment.bottomRight,
                     child: CircleAvatar(
-                      backgroundColor: Colors.blueAccent,
+                      backgroundColor: Theme.of(context).colorScheme.primary,
                       radius: 16,
-                      child: const Icon(Icons.camera_alt,
-                          size: 18, color: Colors.white),
+                      child: const Icon(Icons.photo_camera, size: 18, color: Colors.white),
                     ),
                   ),
                 ),

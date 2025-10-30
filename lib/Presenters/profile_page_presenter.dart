@@ -106,8 +106,9 @@ class ProfilePagePresenter {
   }) async {
     if (description != null) _profile.description = description;
     if (favoriteGames != null) _profile.favoriteGames = favoriteGames;
-    if (favoriteGameGenres != null)
+    if (favoriteGameGenres != null) {
       _profile.favoriteGameGenres = favoriteGameGenres;
+    }
 
     if (profileImage != null) {
       try {

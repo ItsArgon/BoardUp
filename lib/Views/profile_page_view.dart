@@ -66,14 +66,7 @@ class _ProfilePageViewState extends State<ProfilePageView> {
                   //Profile Image
                   CircleAvatar(
                     radius: 60,
-                    backgroundImage:
-                        _presenter.profileImagePath != null &&
-                                _presenter.profileImagePath!.isNotEmpty
-                            ? _presenter.profileImagePath!.startsWith('http')
-                                ? NetworkImage(_presenter.profileImagePath!)
-                                : FileImage(File(_presenter.profileImagePath!))
-                                    as ImageProvider
-                            : const AssetImage('images/default_avatar.png'),
+                    backgroundImage: _getProfileImage(_presenter.profileImagePath),
                   ),
                   const SizedBox(height: 16),
 
@@ -131,6 +124,17 @@ class _ProfilePageViewState extends State<ProfilePageView> {
     );
   }
 
+  ImageProvider _getProfileImage(String? path) {
+    if (path == null || path.isEmpty) {
+      return const AssetImage('assets/images/default_avatar.png');
+    } else if (path.startsWith('http')) {
+      return NetworkImage(path);
+    } else if (path.startsWith('assets/')) {
+      return AssetImage(path);
+    } else {
+      return FileImage(File(path));
+    }
+  }
   //Builds a section with wrapped chips that adjust to screen width
   Widget _buildChipSection(
     BuildContext context, {
@@ -142,7 +146,7 @@ class _ProfilePageViewState extends State<ProfilePageView> {
     final colorScheme = theme.colorScheme;
 
     final chipBackground = theme.brightness == Brightness.dark
-        ? colorScheme.primaryContainer.withOpacity(0.3)
+        ? colorScheme.primaryContainer.withValues(alpha: 0.3)
         : colorScheme.primaryContainer;
     final chipTextColor = colorScheme.onPrimaryContainer;
 
@@ -159,7 +163,7 @@ class _ProfilePageViewState extends State<ProfilePageView> {
         items.isEmpty
             ? Text(emptyText,
                 style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurface.withOpacity(0.6)))
+                    color: colorScheme.onSurface.withValues(alpha: 0.6)))
             : Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 8,
@@ -176,7 +180,7 @@ class _ProfilePageViewState extends State<ProfilePageView> {
                         ),
                         backgroundColor: chipBackground,
                         side: BorderSide(
-                          color: colorScheme.secondary.withOpacity(0.6),
+                          color: colorScheme.secondary.withValues(alpha: 0.6),
                         ),
                         labelPadding:
                             const EdgeInsets.symmetric(horizontal: 8),
