@@ -129,6 +129,18 @@ class ProfilePagePresenter {
 
     onProfileUpdated();
   }
+  
+  //Add a sign out button
+  Future<void> signOut(BuildContext context) async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      Navigator.pushNamedAndRemoveUntil(context, '/authentication', (route) => false);
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Sign out failed: $e')),
+      );
+    }
+  }
 
   Future<void> openEditProfile(BuildContext context) async {
     final result = await Navigator.pushNamed(

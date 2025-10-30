@@ -54,71 +54,107 @@ class _ProfilePageViewState extends State<ProfilePageView> {
       ),
       body: RefreshIndicator(
         onRefresh: _initializeProfile,
-        child: Center(
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(24.0),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 500),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  //Profile Image
-                  CircleAvatar(
-                    radius: 60,
-                    backgroundImage: _getProfileImage(_presenter.profileImagePath),
-                  ),
-                  const SizedBox(height: 16),
+        child: Column(
+          children: [
+            //Scrollable content
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(24.0),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 500),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        //Profile Image
+                        CircleAvatar(
+                          radius: 60,
+                          backgroundImage:
+                              _getProfileImage(_presenter.profileImagePath),
+                        ),
+                        const SizedBox(height: 16),
 
-                  //Username
-                  Text(
-                    _presenter.name,
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
+                        //Username
+                        Text(
+                          _presenter.name,
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
+
+                        //Email
+                        Text(
+                          _presenter.email,
+                          style: TextStyle(color: Colors.grey[600]),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 16),
+
+                        //Description
+                        Text(
+                          _presenter.description.isNotEmpty
+                              ? _presenter.description
+                              : "No description provided.",
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                        const SizedBox(height: 32),
+
+                        //Favorite Games
+                        _buildChipSection(
+                          context,
+                          title: "Favorite Games",
+                          items: _presenter.favoriteGames,
+                          emptyText: "No games added yet.",
+                        ),
+                        const SizedBox(height: 32),
+
+                        //Favorite Genres
+                        _buildChipSection(
+                          context,
+                          title: "Favorite Board Game Genres",
+                          items: _presenter.favoriteGameGenres,
+                          emptyText: "No genres selected yet.",
+                        ),
+                        const SizedBox(height: 48),
+                      ],
                     ),
-                    textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 8),
-
-                  //Email
-                  Text(
-                    _presenter.email,
-                    style: TextStyle(color: Colors.grey[600]),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 16),
-
-                  //Description
-                  Text(
-                    _presenter.description.isNotEmpty
-                        ? _presenter.description
-                        : "No description provided.",
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                  const SizedBox(height: 32),
-
-                  //Favorite Games
-                  _buildChipSection(
-                    context,
-                    title: "Favorite Games",
-                    items: _presenter.favoriteGames,
-                    emptyText: "No games added yet.",
-                  ),
-                  const SizedBox(height: 32),
-
-                  //Favorite Genres (Toggle-based board game genres)
-                  _buildChipSection(
-                    context,
-                    title: "Favorite Board Game Genres",
-                    items: _presenter.favoriteGameGenres,
-                    emptyText: "No genres selected yet.",
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
+
+            //Fixed Sign Out Button
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: () async {
+                      await _presenter.signOut(context);
+                    },
+                    icon: const Icon(Icons.logout),
+                    label: const Text("Sign Out"),
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      backgroundColor:
+                          Theme.of(context).colorScheme.errorContainer,
+                      foregroundColor:
+                          Theme.of(context).colorScheme.onErrorContainer,
+                      textStyle: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
