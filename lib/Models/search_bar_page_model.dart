@@ -53,7 +53,7 @@ class EventsDataHolder {
         }
       }
       if (numOfLettersCorrelatingDate >= numOfLettersCorrelatingTitle) {
-        rating = numOfLettersCorrelatingDate / title.length;
+        rating = numOfLettersCorrelatingDate / date.length;
       } else {
         rating = numOfLettersCorrelatingTitle / title.length;
       }
